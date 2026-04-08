@@ -1,0 +1,86 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Core user account information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "fullName": { "type": "string" },
+        "phone": { "type": "string" },
+        "role": { "type": "string", "enum": ["worker", "seeker", "admin"] },
+        "profilePhotoUrl": { "type": "string", "format": "uri" },
+        "isVerified": { "type": "boolean" },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "fullName", "role"]
+    },
+    "WorkerProfile": {
+      "title": "WorkerProfile",
+      "description": "Extended profile for service providers",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "bio": { "type": "string" },
+        "yearsExperience": { "type": "number" },
+        "address": { "type": "string" },
+        "city": { "type": "string" },
+        "state": { "type": "string" },
+        "pincode": { "type": "string" },
+        "isApproved": { "type": "boolean" },
+        "avgRating": { "type": "number" },
+        "totalJobs": { "type": "number" },
+        "skills": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["userId"]
+    },
+    "Skill": {
+      "title": "Skill",
+      "description": "Available service skills",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "icon": { "type": "string" }
+      },
+      "required": ["name", "category"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "A job booking between a seeker and a worker",
+      "type": "object",
+      "properties": {
+        "seekerId": { "type": "string" },
+        "workerId": { "type": "string" },
+        "skillId": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "accepted", "rejected", "in_progress", "completed", "cancelled"] },
+        "agreedRate": { "type": "number" },
+        "notes": { "type": "string" },
+        "startDateTime": { "type": "string", "format": "date-time" },
+        "endDateTime": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["seekerId", "workerId", "status"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User account documents"
+    },
+    "/worker_profiles/{userId}": {
+      "schema": "WorkerProfile",
+      "description": "Worker specific profile data"
+    },
+    "/skills/{skillId}": {
+      "schema": "Skill",
+      "description": "Global list of skills"
+    },
+    "/bookings/{bookingId}": {
+      "schema": "Booking",
+      "description": "Job booking records"
+    }
+  }
+}

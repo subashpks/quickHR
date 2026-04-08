@@ -1,0 +1,5 @@
+{
+  "name": "QuickHR",
+  "description": "On-demand local workforce platform connecting seekers with skilled workers in real-time.",
+  "requestFramePermissions": ["geolocation"]
+}
