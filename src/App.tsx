@@ -15,6 +15,7 @@ import WorkerPublicProfile from "./pages/Worker/PublicProfile";
 import BookingsPage from "./pages/BookingsPage";
 import MessagesPage from "./pages/MessagesPage";
 import WorkerProfileSetup from "./pages/Worker/ProfileSetup";
+import ProfilePage from "./pages/ProfilePage";
 import { useState } from "react";
 
 export default function App() {
@@ -74,6 +75,15 @@ export default function App() {
           element={
             <DashboardLayout role={user?.role || "seeker"}>
               <MessagesPage />
+            </DashboardLayout>
+          } 
+        />
+
+        <Route 
+          path="/profile" 
+          element={
+            <DashboardLayout role={user?.role || "seeker"}>
+              <ProfilePage role={user?.role || "seeker"} />
             </DashboardLayout>
           } 
         />
